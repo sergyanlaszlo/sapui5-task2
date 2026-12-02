@@ -3,7 +3,12 @@
   "sap.app": {
     "id": "project1",
     "type": "application",
-    "i18n": "i18n/i18n.properties",
+    "i18n": {"bundleName": "project1.i18n.i18n",
+      "supportedLocales": [
+        ""
+      ],
+      "fallbackLocale": ""
+    },
     "applicationVersion": {
       "version": "0.0.1"
     },
@@ -49,8 +54,16 @@
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
-          "bundleName": "project1.i18n.i18n"
+          "bundleName": "project1.i18n.i18n",
+          "supportedLocales": [
+            ""
+          ],
+          "fallbackLocale": ""
         }
+      },
+      "books": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/Books.json"
       }
     },
     "resources": {

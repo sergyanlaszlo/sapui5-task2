@@ -2,5 +2,52 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m">
     <Page id="page" title="{i18n>title}">
+<Table id="_IDGenTable1" items="{books>/books}">
+    <columns>
+      <Column id="_BookIDColumn"
+        width="12em">
+        <Text id="_BookIDText" text="{i18n>bookID}" />
+      </Column>
+       <Column id="_BookNameColumn"
+        minScreenWidth="Tablet"
+        demandPopin="true">
+        <Text id="_BookNameText" text="{i18n>bookName}" />
+      </Column>
+      <Column id="_BookAuthorColumn"
+        minScreenWidth="Tablet"
+        demandPopin="true">
+        <Text id="_BookAuthorText" text="{i18n>bookAuthor}" />
+      </Column>
+      <Column id="_BookGenreColumn"
+        minScreenWidth="Tablet"
+        demandPopin="true">
+        <Text id="_BookGenreText" text="{i18n>bookGenre}" />
+      </Column>
+      <Column id="_BookReleaseDateColumn"
+        minScreenWidth="Tablet"
+        demandPopin="true">
+        <Text id="_BookReleaseDateText" text="{i18n>bookReleaseDate}" />
+      </Column>
+      <Column id="_BookAvailableQuantityColumn"
+        minScreenWidth="Tablet"
+        demandPopin="true">
+        <Text id="_BookAvailableQuantityText" text="{i18n>bookAvailableQuantity}" />
+      </Column>
+    </columns>
+
+
+<items>
+      <ColumnListItem id="_BookItem">
+        <cells>
+            <Text id="_BookID" text="{books>ID}" />
+            <Text id="_BookName" text="{books>Name}" />
+            <Text id="_BookAuthor" text="{books>Author}" />
+            <Text id="_BookGenre" text="{books>Genre}" />
+            <Text id="_BookReleaseDate" text="{books>ReleaseDate}" />
+            <Text id="_BookAvailableQuantity" text="{books>AvailableQuantity}" />
+        </cells>
+      </ColumnListItem>
+    </items>
+  </Table>
     </Page>
 </mvc:View>
