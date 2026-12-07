@@ -60,10 +60,6 @@
           ],
           "fallbackLocale": ""
         }
-      },
-      "books": {
-        "type": "sap.ui.model.json.JSONModel",
-        "uri": "model/Books.json"
       }
     },
     "resources": {
