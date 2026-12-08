@@ -7,7 +7,7 @@ sap.ui.define([
       onInit() {
       },
       getTheModel: function (sName) {
-          return this.getView().getModel(sName);
+          return this.getOwnerComponent().getModel(sName);
       }
   });
 });

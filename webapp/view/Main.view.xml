@@ -1,5 +1,6 @@
 <mvc:View controllerName="project1.controller.Main"
     xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
     xmlns="sap.m">
     <Page id="page" title="{i18n>title}">
 <Table id="_IDGenTable1" items="{books>/books}" mode="MultiSelect">
@@ -23,7 +24,12 @@
             width="20rem"
             search=".onSearch"/>
 
-          <Select id="genreSelect"/>
+          <Select id="genreSelect"
+              items="{genres>/genres}">
+    <core:Item id="_IDGenreItem"
+        key="{genres>key}"
+        text="{genres>text}" />
+        </Select>
 
           <Button id="_IDFilterButton"
             text="{i18n>filterButton}"

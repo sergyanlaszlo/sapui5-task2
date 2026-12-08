@@ -1,28 +1,34 @@
 sap.ui.define([
     "project1/controller/App.controller",
-    "sap/ui/core/Item"
-], (AppController, Item) => {
+    "sap/ui/model/json/JSONModel",
+    "sap/ui/model/Filter",
+    "sap/ui/model/FilterOperator"
+], (AppController, JSONModel, Filter, FilterOperator) => {
     "use strict";
 
     return AppController.extend("project1.controller.Main", {
         onInit() {
-            const oBooksModel = this.getOwnerComponent().getModel("books");
+            const oBooksModel = this.getTheModel("books");
             this.getView().setModel(oBooksModel, "books");
 
             oBooksModel.dataLoaded().then(() => {
-                const aBooks = oBooksModel.getProperty("/books") || [];
-                const aGenres = [...new Set(aBooks.map((oBook) => oBook.Genre).filter(Boolean))];
-                const oGenreSelect = this.getView().byId("genreSelect");
+                this.getOwnerComponent().setModel(this._createGenreModel(oBooksModel), "genres");
+            });
+        },
+        _createGenreModel(oBooksModel) {
+            const aBooks = oBooksModel.getProperty("/books") || [];
+            const aGenres = [...new Set(aBooks.map((oBook) => oBook.Genre).filter(Boolean))];
 
-                aGenres.forEach((sGenre) => {
-                    oGenreSelect.addItem(new Item({ key: sGenre, text: sGenre }));
-                });
+            return new JSONModel({
+                genres: aGenres.map((sGenre) => ({
+                    key: sGenre,
+                    text: sGenre
+                }))
             });
         },
         onAddBook() {
-//            const oTable = this.getView().getModel("books");
-            const oTable = this.getTheModel("books");
-            const aBooks = oTable.getProperty("/books");
+            const oModel = this.getTheModel("books");
+            const aBooks = oModel.getProperty("/books");
 
             const oNewBook = {
                 title: "",
@@ -33,40 +39,40 @@ sap.ui.define([
             };
 
             aBooks.push(oNewBook);
-            oTable.setProperty("/books", aBooks)
+            oModel.setProperty("/books", aBooks);
         },
         onDeleteBook() {
-            const aSelectedItems = this.getView().byId("_IDGenTable1").getSelectedItems();
+            const oTable = this.getView().byId("_IDGenTable1");
+            const aSelectedItems = oTable.getSelectedItems();
             const aBooks = this.getTheModel("books").getProperty("/books");
 
-    const aIndexes = aSelectedItems
-        .map((oItem) => {
-            const sPath = oItem.getBindingContext("books").getPath();
-            return Number(sPath.substring(sPath.lastIndexOf("/") + 1));
-        })
-        .sort((a, b) => b - a);
+            const aIndexes = aSelectedItems
+                .map((oItem) => {
+                    const sPath = oItem.getBindingContext("books").getPath();
+                    return Number(sPath.substring(sPath.lastIndexOf("/") + 1));
+                })
+                .sort((a, b) => b - a);
 
-    aIndexes.forEach((iIndex) => aBooks.splice(iIndex, 1));
-    this.getTheModel("books").setProperty("/books", aBooks);
+            aIndexes.forEach((iIndex) => aBooks.splice(iIndex, 1));
+            this.getTheModel("books").setProperty("/books", aBooks);
+
+            oTable.removeSelections();
         },
 
         onSearch(oEvent) {
             const sQuery = oEvent.getParameter("query");
-            const aBooks = this.getTheModel("books").getProperty("/books");
 
-            const aBooksFiltered = aBooks.filter(book =>
-                 book.Name.toLowerCase().includes(sQuery.toLowerCase()));
-
-            this.getTheModel("books").setProperty("/books", aBooksFiltered);
+            const oFilter = new Filter("Name", FilterOperator.Contains, sQuery);
+            const oBinding = this.getView().byId("_IDGenTable1").getBinding("items");
+            oBinding.filter(oFilter);
         },
 
-        onGenreChange(oEvent) {
+        onGenreChange() {
             const sSelectedGenre = this.byId("genreSelect").getSelectedKey();
-            const aBooks = this.getTheModel("books").getProperty("/books");
 
-            const aBooksFiltered = aBooks.filter(book => book.Genre === sSelectedGenre);
-            this.getTheModel("books").setProperty("/books", aBooksFiltered);
+            const oFilter = new Filter("Genre", FilterOperator.EQ, sSelectedGenre);
+            const oBinding = this.getView().byId("_IDGenTable1").getBinding("items");
+            oBinding.filter(sSelectedGenre ? [oFilter] : []);
         }
-        
     });
 });
