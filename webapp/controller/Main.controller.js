@@ -71,6 +71,16 @@ sap.ui.define([
             }
 
             this.getView().byId("_IDGenTable1").getBinding("items").filter(aFilters);
+        },
+        onEditBook(oEvent) {
+            const oContext = oEvent.getSource().getBindingContext("books");
+            const oModel = oContext.getModel();
+            oModel.setProperty("isEditable", true, oContext);
+        },
+        onSaveBook(oEvent) {
+            const oContext = oEvent.getSource().getBindingContext("books");
+            const oModel = oContext.getModel();
+            oModel.setProperty("isEditable", false, oContext);
         }
     });
 });
