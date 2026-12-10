@@ -1,4 +1,6 @@
 {
+  "searchValue": "",
+  "selectedKey": "",
   "books": [
     {
       "ID": "B001",

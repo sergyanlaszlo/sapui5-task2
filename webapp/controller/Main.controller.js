@@ -17,7 +17,7 @@ sap.ui.define([
         },
         _createGenreModel(oBooksModel) {
             const aBooks = oBooksModel.getProperty("/books") || [];
-            const aGenres = [...new Set(aBooks.map((oBook) => oBook.Genre).filter(Boolean))];
+            const aGenres = ["All", ...new Set(aBooks.map((oBook) => oBook.Genre).filter(Boolean))];
 
             return new JSONModel({
                 genres: aGenres.map((sGenre) => ({
@@ -59,20 +59,19 @@ sap.ui.define([
             oTable.removeSelections();
         },
 
-        onSearch(oEvent) {
-            const sQuery = oEvent.getParameter("query");
-
-            const oFilter = new Filter("Name", FilterOperator.Contains, sQuery);
-            const oBinding = this.getView().byId("_IDGenTable1").getBinding("items");
-            oBinding.filter(oFilter);
-        },
-
-        onGenreChange() {
+        onFiltering() {
             const sSelectedGenre = this.byId("genreSelect").getSelectedKey();
+            const sSearchQuery = this.byId("_IDSearchField").getValue();
+            const aFilters = [];
 
-            const oFilter = new Filter("Genre", FilterOperator.EQ, sSelectedGenre);
-            const oBinding = this.getView().byId("_IDGenTable1").getBinding("items");
-            oBinding.filter(sSelectedGenre ? [oFilter] : []);
+            if (sSelectedGenre && sSelectedGenre !== "All"){
+                aFilters.push(new Filter("Genre", FilterOperator.EQ, sSelectedGenre));
+            }
+            if (sSearchQuery) {
+                aFilters.push(new Filter("Name", FilterOperator.Contains, sSearchQuery));
+            }
+
+            this.getView().byId("_IDGenTable1").getBinding("items").filter(aFilters);
         }
     });
 });

@@ -22,10 +22,14 @@
           <SearchField id="_IDSearchField"
             placeholder="{i18n>searchPlaceholder}"
             width="20rem"
-            search=".onSearch"/>
+            value="{books>/searchValue}"
+            search=".onFiltering"
+            liveChange=".onFiltering"/>
 
           <Select id="genreSelect"
-              items="{genres>/genres}">
+              items="{genres>/genres}"
+              change=".onFiltering"
+              selectedKey="{books>/selectedKey}">
     <core:Item id="_IDGenreItem"
         key="{genres>key}"
         text="{genres>text}" />
@@ -34,7 +38,7 @@
           <Button id="_IDFilterButton"
             text="{i18n>filterButton}"
             icon="sap-icon://filter"
-            press=".onGenreChange"/>
+            press=".onFiltering"/>
         </Toolbar>
     </headerToolbar>
     <columns>
