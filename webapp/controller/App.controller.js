@@ -5,6 +5,9 @@ sap.ui.define([
 
   return BaseController.extend("project1.controller.App", {
       onInit() {
+      },
+      getTheModel: function (sName) {
+          return this.getOwnerComponent().getModel(sName);
       }
   });
 });

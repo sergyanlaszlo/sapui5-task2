@@ -1,8 +1,41 @@
 <mvc:View controllerName="project1.controller.Main"
     xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
     xmlns="sap.m">
     <Page id="page" title="{i18n>title}">
-<Table id="_IDGenTable1" items="{books>/books}">
+<Table id="_IDGenTable1" items="{books>/books}" mode="MultiSelect">
+    <headerToolbar>
+        <Toolbar id="_IDToolbar">
+            <Title id="_IDTitle" text="{i18n>toolbarTitle}" level="H2"/>
+            <ToolbarSpacer id="_IDToolbarSpacer"/>
+            <Button id="_IDAddButton"
+                text="{i18n>addButton}"
+                icon="sap-icon://add"
+                press=".onAddBook"/>
+            <Button id="_IDDeleteButton"
+                text="{i18n>deleteButton}"
+                icon="sap-icon://delete"
+                press=".onDeleteBook"/>
+
+        <ToolbarSeparator id="_IDToolbarSeparator"/>
+
+          <SearchField id="_IDSearchField"
+            placeholder="{i18n>searchPlaceholder}"
+            width="20rem"
+            value="{books>/searchValue}"
+            search=".onFiltering"
+            liveChange=".onFiltering"/>
+
+          <Select id="genreSelect"
+              items="{genres>/genres}"
+              change=".onFiltering"
+              selectedKey="{books>/selectedKey}">
+    <core:Item id="_IDGenreItem"
+        key="{genres>key}"
+        text="{genres>text}" />
+        </Select>
+        </Toolbar>
+    </headerToolbar>
     <columns>
       <Column id="_BookIDColumn"
         width="12em">
