@@ -60,15 +60,14 @@ sap.ui.define([
         },
 
         onFiltering() {
-            const sSelectedGenre = this.byId("genreSelect").getSelectedKey();
-            const sSearchQuery = this.byId("_IDSearchField").getValue();
+            const { searchValue, selectedKey } = this.getTheModel('books').getData();
             const aFilters = [];
 
-            if (sSelectedGenre && sSelectedGenre !== "All"){
-                aFilters.push(new Filter("Genre", FilterOperator.EQ, sSelectedGenre));
+            if (selectedKey && selectedKey !== "All"){
+                aFilters.push(new Filter("Genre", FilterOperator.EQ, selectedKey));
             }
-            if (sSearchQuery) {
-                aFilters.push(new Filter("Name", FilterOperator.Contains, sSearchQuery));
+            if (searchValue) {
+                aFilters.push(new Filter("Name", FilterOperator.Contains, searchValue));
             }
 
             this.getView().byId("_IDGenTable1").getBinding("items").filter(aFilters);

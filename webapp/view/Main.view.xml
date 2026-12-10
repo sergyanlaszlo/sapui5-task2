@@ -34,11 +34,6 @@
         key="{genres>key}"
         text="{genres>text}" />
         </Select>
-
-          <Button id="_IDFilterButton"
-            text="{i18n>filterButton}"
-            icon="sap-icon://filter"
-            press=".onFiltering"/>
         </Toolbar>
     </headerToolbar>
     <columns>
