@@ -73,16 +73,11 @@ sap.ui.define([
 
             this.getView().byId("_IDGenTable1").getBinding("items").filter(aFilters);
         },
-        onTitleChange(oEvent) {
-            const ButtonAccessKey = oEvent.getSource().mProperties.accesskey;
+        onTitleChange(oEvent, bIsEditable) {
             const oContext = oEvent.getSource().getBindingContext("books");
             const oModel = oContext.getModel();
 
-            if (ButtonAccessKey === "e") {
-                oModel.setProperty("isEditable", true, oContext);
-            } else if (ButtonAccessKey === "s") {
-                oModel.setProperty("isEditable", false, oContext);
-            }
+            oModel.setProperty("isEditable", bIsEditable, oContext);
         }
     });
 });
