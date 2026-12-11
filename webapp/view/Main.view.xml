@@ -17,7 +17,7 @@
                 icon="sap-icon://delete"
                 press=".onDeleteBook"/>
 
-        <ToolbarSeparator id="_IDToolbarSeparator"/>
+        <ToolbarSeparator id="_IDToolbarSeparator"/> 
 
           <SearchField id="_IDSearchField"
             placeholder="{i18n>searchPlaceholder}"
@@ -66,6 +66,11 @@
         demandPopin="true">
         <Text id="_BookAvailableQuantityText" text="{i18n>bookAvailableQuantity}" />
       </Column>
+      <Column id="_ActionsColumn"
+        minScreenWidth="Tablet"
+        demandPopin="true">
+        <Text id="_ActionsText" text="{i18n>actions}" />
+      </Column>
     </columns>
 
 
@@ -73,12 +78,21 @@
       <ColumnListItem id="_BookItem">
         <cells>
             <Text id="_BookID" text="{books>ID}" />
-            <Text id="_BookName" text="{books>Name}" />
+          <HBox id="HboxBookName" renderType="Bare">
+            <Text id="_BookName" text="{books>Name}" visible="{=!${books>isEditable} }"/>
+            <Input id="BookNameInput" value="{books>Name}" visible="{books>isEditable}"/>
+          </HBox>
             <Text id="_BookAuthor" text="{books>Author}" />
             <Text id="_BookGenre" text="{books>Genre}" />
             <Text id="_BookReleaseDate" text="{books>ReleaseDate}" />
             <Text id="_BookAvailableQuantity" text="{books>AvailableQuantity}" />
-        </cells>
+            <HBox id="_HboxActions" renderType="Bare">
+              <Button id="editButton" text="{i18n>editButton}" icon="sap-icon://edit"
+                      press=".onTitleChange($event, true)" visible="{=!${books>isEditable} }"/>
+              <Button id="saveButton" text="{i18n>saveButton}" icon="sap-icon://save"
+                      press=".onTitleChange($event, false)" visible="{books>isEditable}"/>
+            </HBox>
+       </cells>
       </ColumnListItem>
     </items>
   </Table>

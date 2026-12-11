@@ -8,7 +8,8 @@
       "Author": "J.R.R. Tolkien",
       "Genre": "Fantasy",
       "ReleaseDate": "1937-09-21",
-      "AvailableQuantity": 12
+      "AvailableQuantity": 12,
+      "isEditable": false
     },
     {
       "ID": "B002",
@@ -16,7 +17,8 @@
       "Author": "George Orwell",
       "Genre": "Dystopian",
       "ReleaseDate": "1949-06-08",
-      "AvailableQuantity": 7
+      "AvailableQuantity": 7,
+      "isEditable": false
     },
     {
       "ID": "B003",
@@ -24,7 +26,8 @@
       "Author": "Frank Herbert",
       "Genre": "Science Fiction",
       "ReleaseDate": "1965-08-01",
-      "AvailableQuantity": 5
+      "AvailableQuantity": 5,
+      "isEditable": false
     },
     {
       "ID": "B004",
@@ -32,7 +35,8 @@
       "Author": "F. Scott Fitzgerald",
       "Genre": "Classic",
       "ReleaseDate": "1925-04-10",
-      "AvailableQuantity": 3
+      "AvailableQuantity": 3,
+      "isEditable": false
     },
     {
       "ID": "B005",
@@ -40,7 +44,8 @@
       "Author": "Patrick Rothfuss",
       "Genre": "Fantasy",
       "ReleaseDate": "2007-03-27",
-      "AvailableQuantity": 9
+      "AvailableQuantity": 9,
+      "isEditable": false
     },
     {
       "ID": "B006",
@@ -48,7 +53,8 @@
       "Author": "Aldous Huxley",
       "Genre": "Science Fiction",
       "ReleaseDate": "1932-01-01",
-      "AvailableQuantity": 0
+      "AvailableQuantity": 0,
+      "isEditable": false
     },
     {
       "ID": "B007",
@@ -56,7 +62,8 @@
       "Author": "Fyodor Dostoevsky",
       "Genre": "Psychological Fiction",
       "ReleaseDate": "1866-01-01",
-      "AvailableQuantity": 4
+      "AvailableQuantity": 4,
+      "isEditable": false
     },
     {
       "ID": "B008",
@@ -64,7 +71,8 @@
       "Author": "Alex Michaelides",
       "Genre": "Thriller",
       "ReleaseDate": "2019-02-05",
-      "AvailableQuantity": 15
+      "AvailableQuantity": 15,
+      "isEditable": false
     }
   ]
 }

@@ -35,7 +35,8 @@ sap.ui.define([
                 author: "",
                 genre: "",
                 releaseDate: "",
-                availableQuantity: 0
+                availableQuantity: 0,
+                isEditable: false
             };
 
             aBooks.push(oNewBook);
@@ -71,6 +72,12 @@ sap.ui.define([
             }
 
             this.getView().byId("_IDGenTable1").getBinding("items").filter(aFilters);
+        },
+        onTitleChange(oEvent, bIsEditable) {
+            const oContext = oEvent.getSource().getBindingContext("books");
+            const oModel = oContext.getModel();
+
+            oModel.setProperty("isEditable", bIsEditable, oContext);
         }
     });
 });
