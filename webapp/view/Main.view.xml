@@ -88,9 +88,9 @@
             <Text id="_BookAvailableQuantity" text="{books>AvailableQuantity}" />
             <HBox id="_HboxActions" renderType="Bare">
               <Button id="editButton" text="{i18n>editButton}" icon="sap-icon://edit"
-                      press=".onEditBook" visible="{=!${books>isEditable} }"/>
+                      press=".onTitleChange" visible="{=!${books>isEditable} }"/>
               <Button id="saveButton" text="{i18n>saveButton}" icon="sap-icon://save"
-                      press=".onSaveBook" visible="{books>isEditable}"/>
+                      press=".onTitleChange" visible="{books>isEditable}"/>
             </HBox>
        </cells>
       </ColumnListItem>
