@@ -43,6 +43,14 @@ sap.ui.define([
             oModel.setProperty("/books", aBooks);
         },
         onDeleteBook() {
+            if (!this._pDeleteDialog) {
+                this._pDeleteDialog = this.loadFragment({ "name": "project1.view.DeleteDialog" })
+            };
+
+            this._pDeleteDialog.then((oDialog) => oDialog.open());
+        },
+
+        onDeleteDialogConfirm() {
             const oTable = this.getView().byId("_IDGenTable1");
             const aSelectedItems = oTable.getSelectedItems();
             const aBooks = this.getTheModel("books").getProperty("/books");
@@ -58,6 +66,11 @@ sap.ui.define([
             this.getTheModel("books").setProperty("/books", aBooks);
 
             oTable.removeSelections();
+            this.byId("deleteDialog").close();
+        },
+        onDeleteDialogCancel() {
+            this.byId("deleteDialog").close();
+            this.getView().byId("_IDGenTable1").removeSelections();
         },
 
         onFiltering() {
