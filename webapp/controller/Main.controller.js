@@ -42,12 +42,9 @@ sap.ui.define([
             aBooks.push(oNewBook);
             oModel.setProperty("/books", aBooks);
         },
-        onDeleteBook() {
-            if (!this._pDeleteDialog) {
-                this._pDeleteDialog = this.loadFragment({ "name": "project1.view.DeleteDialog" })
-            };
-
-            this._pDeleteDialog.then((oDialog) => oDialog.open());
+        async onDeleteBook() {
+            this._pDeleteDialog ??= await this.loadFragment({ "name": "project1.view.DeleteDialog" });
+            this._pDeleteDialog.open();
         },
 
         onDeleteDialogConfirm() {
@@ -67,10 +64,12 @@ sap.ui.define([
 
             oTable.removeSelections();
             this.byId("deleteDialog").close();
+            this.getTheModel("books").setProperty("/isDeleteEnabled", false); //Button stayed enabled after delete, without selected items
         },
         onDeleteDialogCancel() {
             this.byId("deleteDialog").close();
             this.getView().byId("_IDGenTable1").removeSelections();
+            this.getTheModel("books").setProperty("/isDeleteEnabled", false);//Button stayed enabled after delete, without selected items
         },
 
         onFiltering() {
@@ -91,6 +90,13 @@ sap.ui.define([
             const oModel = oContext.getModel();
 
             oModel.setProperty("isEditable", bIsEditable, oContext);
+        },
+        onSelectionChange(oEvent) {
+            const oTable = oEvent.getSource();
+            const aSelectedItems = oTable.getSelectedItems();
+            const bIsDeleteEnabled = aSelectedItems.length > 0;
+
+            this.getTheModel("books").setProperty("/isDeleteEnabled", bIsDeleteEnabled);
         }
     });
 });

@@ -3,7 +3,7 @@
     xmlns:core="sap.ui.core"
     xmlns="sap.m">
     <Page id="page" title="{i18n>title}">
-<Table id="_IDGenTable1" items="{books>/books}" mode="MultiSelect">
+<Table id="_IDGenTable1" items="{books>/books}" mode="MultiSelect" selectionChange=".onSelectionChange">
     <headerToolbar>
         <Toolbar id="_IDToolbar">
             <Title id="_IDTitle" text="{i18n>toolbarTitle}" level="H2"/>
@@ -15,6 +15,7 @@
             <Button id="_IDDeleteButton"
                 text="{i18n>deleteButton}"
                 icon="sap-icon://delete"
+                enabled="{books>/isDeleteEnabled}"
                 press=".onDeleteBook"/>
 
         <ToolbarSeparator id="_IDToolbarSeparator"/> 

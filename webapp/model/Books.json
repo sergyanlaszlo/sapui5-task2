@@ -1,6 +1,7 @@
 {
   "searchValue": "",
   "selectedKey": "",
+  "isDeleteEnabled": false,
   "books": [
     {
       "ID": "B001",
