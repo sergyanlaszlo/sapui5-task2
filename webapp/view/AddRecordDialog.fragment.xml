@@ -1,0 +1,33 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="addDialog" title="{i18n>addDialogTitle}" type="Message" state="Warning">
+        <VBox id="vBoxAdd">
+         <Text id="addDialogText" text="{i18n>addDialogMessage}" />
+
+        <Label id="bookIdInputField" text="{i18n>bookID}" labelFor="newBookId" />
+        <Input id="newBookId" placeholder="{i18n>bookIDPlaceholder}" />
+
+        <Label id="bookNameInputField" text="{i18n>bookName}" labelFor="newBookName" />
+        <Input id="newBookName" placeholder="{i18n>bookNamePlaceholder}" />
+
+        <Label id="bookAuthorInputField" text="{i18n>bookAuthor}" labelFor="newBookAuthor" />
+        <Input id="newBookAuthor" placeholder="{i18n>bookAuthorPlaceholder}" />
+
+        <Label id="bookGenreInputField" text="{i18n>bookGenre}" labelFor="newBookGenre" />
+        <Input id="newBookGenre" placeholder="{i18n>bookGenrePlaceholder}" />
+
+        <Label id="bookReleaseDateInputField" text="{i18n>bookReleaseDate}" labelFor="newBookReleaseDate" />
+        <DatePicker id="bookReleaseDatePicker"
+         valueStateText="{i18n>bookReleaseDate}"
+         displayFormat="yyyy-MM-dd"
+         valueFormat="yyyy-MM-dd"
+         placeholder="{i18n>bookReleaseDate}" ></DatePicker>
+
+        <Label id="bookQuantityInputField" text="{i18n>bookAvailableQuantity}" labelFor="newBookQuantity" />
+        <Input id="newBookQuantity" placeholder="{i18n>bookQuantityPlaceholder}" />
+        </VBox>
+        <buttons>
+            <Button id="confirmAddition" text="{i18n>addDialogConfirmButton}" press=".onAddDialogConfirm" />
+            <Button id="cancelAddition" text="{i18n>addDialogCancelButton}" press=".onAddDialogCancel" />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

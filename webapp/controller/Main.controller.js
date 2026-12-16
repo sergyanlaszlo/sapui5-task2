@@ -26,21 +26,17 @@ sap.ui.define([
                 }))
             });
         },
-        onAddBook() {
-            const oModel = this.getTheModel("books");
-            const aBooks = oModel.getProperty("/books");
+        async onAddBook() {
 
-            const oNewBook = {
-                title: "",
-                author: "",
-                genre: "",
-                releaseDate: "",
-                availableQuantity: 0,
-                isEditable: false
-            };
+            this._pAddDialog ??= await this.loadFragment({ "name": "project1.view.AddRecordDialog" });
+//Clear the fields before a new record is added
+            this._pAddDialog.findAggregatedObjects(true,
+                (oControl) => oControl.isA("sap.m.InputBase")).forEach((oField) => {
+                    oField.setValue("");
+                    oField.setValueState("None");
+                });
 
-            aBooks.push(oNewBook);
-            oModel.setProperty("/books", aBooks);
+            this._pAddDialog.open();
         },
         async onDeleteBook() {
             this._pDeleteDialog ??= await this.loadFragment({ "name": "project1.view.DeleteDialog" });
@@ -76,7 +72,7 @@ sap.ui.define([
             const { searchValue, selectedKey } = this.getTheModel('books').getData();
             const aFilters = [];
 
-            if (selectedKey && selectedKey !== "All"){
+            if (selectedKey && selectedKey !== "All") {
                 aFilters.push(new Filter("Genre", FilterOperator.EQ, selectedKey));
             }
             if (searchValue) {
@@ -97,6 +93,57 @@ sap.ui.define([
             const bIsDeleteEnabled = aSelectedItems.length > 0;
 
             this.getTheModel("books").setProperty("/isDeleteEnabled", bIsDeleteEnabled);
+        },
+        onAddDialogConfirm() {
+            const requiredFields = [["newBookId", "bookIdInputField"],
+            ["newBookName", "bookNameInputField"],
+            ["newBookAuthor", "bookAuthorInputField"],
+            ["newBookGenre", "bookGenreInputField"],
+            ["bookReleaseDatePicker", "bookReleaseDateInputField"],
+            ["newBookQuantity", "bookQuantityInputField"]];
+
+            let bFailed = false;
+        //Validation
+            for (const [id, labelId] of requiredFields) {
+                const inputField = this.byId(id);
+                const value = inputField.getValue().trim();
+                const label = this.byId(labelId).getText();
+
+                inputField.setValue(value);
+
+                if (!value) {
+                    bFailed = true;
+                    inputField.setValueState("Error");
+                    inputField.setValueStateText(`${label} is required`);
+                }
+                if(id === "newBookQuantity" && !/^\d+$/.test(value.trim())) {
+                    bFailed = true;
+                    inputField.setValueState("Error");
+                    inputField.setValueStateText("Not a Valid Number!");
+                }
+            }
+            if (bFailed) { //Show every error at once
+                return;
+            }
+            
+            const oNewBook = {
+                ID: this.byId("newBookId").getValue().trim(),
+                Name: this.byId("newBookName").getValue().trim(),
+                Author: this.byId("newBookAuthor").getValue().trim(),
+                Genre: this.byId("newBookGenre").getValue().trim(),
+                ReleaseDate: this.byId("bookReleaseDatePicker").getValue(),
+                AvailableQuantity: Number(this.byId("newBookQuantity").getValue()),
+                isEditable: false
+            }
+
+            const oModel = this.getTheModel("books");
+            const aBooks = oModel.getProperty("/books") || [];
+            oModel.setProperty("/books", [...aBooks, oNewBook]);
+
+            this.byId("addDialog").close();
+        },
+        onAddDialogCancel() {
+            this.byId("addDialog").close();
         }
     });
 });
