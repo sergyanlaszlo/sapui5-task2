@@ -29,12 +29,10 @@ sap.ui.define([
         async onAddBook() {
 
             this._pAddDialog ??= await this.loadFragment({ "name": "project1.view.AddRecordDialog" });
-//Clear the fields before a new record is added
-            this._pAddDialog.findAggregatedObjects(true,
-                (oControl) => oControl.isA("sap.m.InputBase")).forEach((oField) => {
-                    oField.setValue("");
-                    oField.setValueState("None");
-                });
+
+            if(!this._pAddDialog.getModel("newBook")) {
+                this._pAddDialog.setModel(this._createNewBookModel(), "newBook");
+            }
 
             this._pAddDialog.open();
         },
@@ -94,53 +92,96 @@ sap.ui.define([
 
             this.getTheModel("books").setProperty("/isDeleteEnabled", bIsDeleteEnabled);
         },
+
+        _createNewBookModel() {
+            return new JSONModel({
+                ID: {
+                    value: "",
+                    valueState:"None",
+                    valueStateText:""
+                },
+                BookName:{
+                    value: "",
+                    valueState:"None",
+                    valueStateText:""
+                },
+                BookAuthor:{
+                    value: "",
+                    valueState:"None",
+                    valueStateText:""
+                },
+                BookGenre:{
+                    value: "",
+                    valueState:"None",
+                    valueStateText:""
+                },
+                BookReleaseDate:{
+                    value: "",
+                    valueState:"None",
+                    valueStateText:""
+                },
+                BookQuantity:{
+                    value: "",
+                    valueState:"None",
+                    valueStateText:""
+                }
+            })
+        },
         onAddDialogConfirm() {
-            const requiredFields = [["newBookId", "bookIdInputField"],
-            ["newBookName", "bookNameInputField"],
-            ["newBookAuthor", "bookAuthorInputField"],
-            ["newBookGenre", "bookGenreInputField"],
-            ["bookReleaseDatePicker", "bookReleaseDateInputField"],
-            ["newBookQuantity", "bookQuantityInputField"]];
+            if (this._validateInput() === true) {
+                const oBooks = this.getTheModel("books");
+                const aBooks = oBooks.getProperty("/books");
+                const oNewBookModel = this.byId("addDialog").getModel("newBook");
 
-            let bFailed = false;
-        //Validation
-            for (const [id, labelId] of requiredFields) {
-                const inputField = this.byId(id);
-                const value = inputField.getValue().trim();
-                const label = this.byId(labelId).getText();
+                const oNewBook = {
+                    ID: oNewBookModel.getProperty("/ID/value"),
+                    Name: oNewBookModel.getProperty("/BookName/value"),
+                    Author: oNewBookModel.getProperty("/BookAuthor/value"),
+                    Genre: oNewBookModel.getProperty("/BookGenre/value"),
+                    ReleaseDate: oNewBookModel.getProperty("/BookReleaseDate/value"),
+                    AvailableQuantity: oNewBookModel.getProperty("/BookQuantity/value"),
+                    isEditable: false
+                };
 
-                inputField.setValue(value);
+                oBooks.setProperty("/books", [...aBooks, oNewBook]);
+                this.byId("addDialog").close();
+            }
+        },
+        _validateInput(bIsValid) {
+            const oModel = this.byId("addDialog").getModel("newBook");
+            const oFields = oModel.getData();
 
-                if (!value) {
-                    bFailed = true;
-                    inputField.setValueState("Error");
-                    inputField.setValueStateText(`${label} is required`);
+            bIsValid = true;
+
+            for (const [sField, oField] of Object.entries(oFields)) {
+                const sValue = String(oField.value).trim();
+                const bIsEmpty = sValue === "";
+                const oTextBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
+
+                oModel.setProperty(`/${sField}/value`, sValue);
+                oModel.setProperty(`/${sField}/valueState`, bIsEmpty ? "Error" : "None");
+
+
+                if (bIsEmpty) {
+                    bIsValid = false;
+                    oModel.setProperty(`/${sField}/valueStateText`, oTextBundle.getText("emptyField"));
                 }
-                if(id === "newBookQuantity" && !/^\d+$/.test(value.trim())) {
-                    bFailed = true;
-                    inputField.setValueState("Error");
-                    inputField.setValueStateText("Not a Valid Number!");
+                if (sField === "BookReleaseDate") {
+                    if (!this.byId("bookReleaseDatePicker").isValidValue()) {
+                        oModel.setProperty(`/${sField}/valueState`, "Error");
+                        oModel.setProperty(`/${sField}/valueStateText`, oTextBundle.getText("invalidDate"));
+                        bIsValid = false;
+                    }
+                }
+                if (sField === "BookQuantity") {
+                    if (!/^\d+$/.test(sValue)) {
+                        oModel.setProperty(`/${sField}/valueState`, "Error");
+                        oModel.setProperty(`/${sField}/valueStateText`, oTextBundle.getText("invalidQuantity"));
+                        bIsValid = false;
+                    }
                 }
             }
-            if (bFailed) { //Show every error at once
-                return;
-            }
-            
-            const oNewBook = {
-                ID: this.byId("newBookId").getValue().trim(),
-                Name: this.byId("newBookName").getValue().trim(),
-                Author: this.byId("newBookAuthor").getValue().trim(),
-                Genre: this.byId("newBookGenre").getValue().trim(),
-                ReleaseDate: this.byId("bookReleaseDatePicker").getValue(),
-                AvailableQuantity: Number(this.byId("newBookQuantity").getValue()),
-                isEditable: false
-            }
-
-            const oModel = this.getTheModel("books");
-            const aBooks = oModel.getProperty("/books") || [];
-            oModel.setProperty("/books", [...aBooks, oNewBook]);
-
-            this.byId("addDialog").close();
+            return bIsValid;
         },
         onAddDialogCancel() {
             this.byId("addDialog").close();
