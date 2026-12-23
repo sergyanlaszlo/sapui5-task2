@@ -1,5 +1,5 @@
 <core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
-    <Dialog id="addDialog" title="{i18n>addDialogTitle}">
+    <Dialog id="addDialog" title="{i18n>addDialogTitle}" class="sapUiContentPadding">
         <VBox id="vBoxAdd">
          <Text id="addDialogText" text="{i18n>addDialogMessage}" />
 

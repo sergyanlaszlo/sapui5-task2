@@ -27,13 +27,8 @@ sap.ui.define([
             });
         },
         async onAddBook() {
-
             this._pAddDialog ??= await this.loadFragment({ "name": "project1.view.AddRecordDialog" });
-
-            if(!this._pAddDialog.getModel("newBook")) {
-                this._pAddDialog.setModel(this._createNewBookModel(), "newBook");
-            }
-
+            this._pAddDialog.setModel(this._createNewBookModel(), "newBook");
             this._pAddDialog.open();
         },
         async onDeleteBook() {
@@ -128,30 +123,28 @@ sap.ui.define([
             })
         },
         onAddDialogConfirm() {
-            if (this._validateInput() === true) {
-                const oBooks = this.getTheModel("books");
-                const aBooks = oBooks.getProperty("/books");
-                const oNewBookModel = this.byId("addDialog").getModel("newBook");
+            if (this._validateInput() === false) { return; }
+            const oBooks = this.getTheModel("books");
+            const aBooks = oBooks.getProperty("/books");
+            const oNewBookModel = this.byId("addDialog").getModel("newBook");
 
-                const oNewBook = {
-                    ID: oNewBookModel.getProperty("/ID/value"),
-                    Name: oNewBookModel.getProperty("/BookName/value"),
-                    Author: oNewBookModel.getProperty("/BookAuthor/value"),
-                    Genre: oNewBookModel.getProperty("/BookGenre/value"),
-                    ReleaseDate: oNewBookModel.getProperty("/BookReleaseDate/value"),
-                    AvailableQuantity: oNewBookModel.getProperty("/BookQuantity/value"),
-                    isEditable: false
-                };
+            const oNewBook = {
+                ID: oNewBookModel.getProperty("/ID/value"),
+                Name: oNewBookModel.getProperty("/BookName/value"),
+                Author: oNewBookModel.getProperty("/BookAuthor/value"),
+                Genre: oNewBookModel.getProperty("/BookGenre/value"),
+                ReleaseDate: oNewBookModel.getProperty("/BookReleaseDate/value"),
+                AvailableQuantity: oNewBookModel.getProperty("/BookQuantity/value"),
+                isEditable: false
+            };
 
-                oBooks.setProperty("/books", [...aBooks, oNewBook]);
-                this.byId("addDialog").close();
-            }
+            oBooks.setProperty("/books", [...aBooks, oNewBook]);
+            this.byId("addDialog").close();
         },
-        _validateInput(bIsValid) {
+        _validateInput() {
             const oModel = this.byId("addDialog").getModel("newBook");
             const oFields = oModel.getData();
-
-            bIsValid = true;
+            let bIsValid = true;
 
             for (const [sField, oField] of Object.entries(oFields)) {
                 const sValue = String(oField.value).trim();
@@ -160,7 +153,7 @@ sap.ui.define([
 
                 oModel.setProperty(`/${sField}/value`, sValue);
                 oModel.setProperty(`/${sField}/valueState`, bIsEmpty ? "Error" : "None");
-
+                oModel.setProperty(`/${sField}/valueStateText`, "");
 
                 if (bIsEmpty) {
                     bIsValid = false;
