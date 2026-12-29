@@ -85,7 +85,7 @@
           </HBox>
             <Text id="_BookAuthor" text="{books>Author}" />
             <Text id="_BookGenre" text="{books>Genre}" />
-            <Text id="_BookReleaseDate" text="{books>ReleaseDate}" />
+            <Text id="_BookReleaseDate" text="{path: 'books>ReleaseDate', formatter: '.formatReleaseYear'}"/>
             <Text id="_BookAvailableQuantity" text="{books>AvailableQuantity}" />
             <HBox id="_HboxActions" renderType="Bare">
               <Button id="editButton" text="{i18n>editButton}" icon="sap-icon://edit"

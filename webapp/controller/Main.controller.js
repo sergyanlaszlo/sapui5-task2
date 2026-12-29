@@ -15,6 +15,10 @@ sap.ui.define([
                 this.getOwnerComponent().setModel(this._createGenreModel(oBooksModel), "genres");
             });
         },
+        formatReleaseYear(sReleaseDate){
+            const oBundle = this.getOwnerComponent().getModel("i18n").getResourceBundle();
+            return  oBundle.getText("published", [sReleaseDate.slice(0,4)]);
+        },
         _createGenreModel(oBooksModel) {
             const aBooks = oBooksModel.getProperty("/books") || [];
             const aGenres = ["All", ...new Set(aBooks.map((oBook) => oBook.Genre).filter(Boolean))];
