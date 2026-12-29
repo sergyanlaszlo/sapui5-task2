@@ -1,0 +1,50 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="addDialog" title="{i18n>addDialogTitle}" class="sapUiContentPadding">
+        <VBox id="vBoxAdd">
+         <Text id="addDialogText" text="{i18n>addDialogMessage}" />
+
+        <Label id="bookIdInputField" text="{i18n>bookID}" labelFor="newBookId" />
+        <Input id="newBook" placeholder="{i18n>bookIDPlaceholder}"
+         value="{newBook>/ID/value}"
+         valueState="{newBook>/ID/valueState}"
+         valueStateText="{newBook>/ID/valueStateText}" />
+
+        <Label id="bookNameInputField" text="{i18n>bookName}" labelFor="newBookName" />
+        <Input id="newBookName" placeholder="{i18n>bookNamePlaceholder}"
+         value="{newBook>/BookName/value}"
+         valueState="{newBook>/BookName/valueState}"
+         valueStateText="{newBook>/BookName/valueStateText}" />
+
+        <Label id="bookAuthorInputField" text="{i18n>bookAuthor}" labelFor="newBookAuthor" />
+        <Input id="newBookAuthor" placeholder="{i18n>bookAuthorPlaceholder}"
+         value="{newBook>/BookAuthor/value}"
+         valueState="{newBook>/BookAuthor/valueState}"
+         valueStateText="{newBook>/BookAuthor/valueStateText}" />
+
+        <Label id="bookGenreInputField" text="{i18n>bookGenre}" labelFor="newBookGenre" />
+        <Input id="newBookGenre" placeholder="{i18n>bookGenrePlaceholder}"
+         value="{newBook>/BookGenre/value}"
+         valueState="{newBook>/BookGenre/valueState}"
+         valueStateText="{newBook>/BookGenre/valueStateText}" />
+
+        <Label id="bookReleaseDateInputField" text="{i18n>bookReleaseDate}" labelFor="newBookReleaseDate" />
+        <DatePicker id="bookReleaseDatePicker"
+         displayFormat="yyyy-MM-dd"
+         valueFormat="yyyy-MM-dd"
+         placeholder="{i18n>bookReleaseDate}"
+         value="{newBook>/BookReleaseDate/value}"
+         valueState="{newBook>/BookReleaseDate/valueState}"
+         valueStateText="{newBook>/BookReleaseDate/valueStateText}" ></DatePicker>
+
+        <Label id="bookQuantityInputField" text="{i18n>bookAvailableQuantity}" labelFor="newBookQuantity" />
+        <Input id="newBookQuantity" placeholder="{i18n>bookQuantityPlaceholder}"
+               value="{newBook>/BookQuantity/value}"
+               valueState="{newBook>/BookQuantity/valueState}" 
+               valueStateText="{newBook>/BookQuantity/valueStateText}"/>
+        </VBox>
+        <buttons>
+            <Button id="confirmAddition" text="{i18n>addDialogConfirmButton}" press=".onAddDialogConfirm" />
+            <Button id="cancelAddition" text="{i18n>addDialogCancelButton}" press=".onAddDialogCancel" />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>
